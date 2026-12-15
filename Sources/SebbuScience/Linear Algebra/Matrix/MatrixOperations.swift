@@ -390,27 +390,27 @@ public extension MatrixOperations {
 
         var scratch = I
 
-        let A2 = As.dot(As)
-        let A4 = A2.dot(A2)
-        let A6 = A2.dot(A4)
+        let A2 = As._dotBLAS(As)
+        let A4 = A2._dotBLAS(A2)
+        let A6 = A2._dotBLAS(A4)
 
         var innerU = b[13] * A6
         innerU.add(A4, multiplied: b[11])
         innerU.add(A2, multiplied: b[9])
 
-        A6.dot(innerU, into: &scratch)
+        A6._dotBLAS(innerU, into: &scratch)
         scratch.add(A6, multiplied: b[7])
         scratch.add(A4, multiplied: b[5])
         scratch.add(A2, multiplied: b[3])
         scratch.add(I, multiplied: b[1])
 
-        let U = As.dot(scratch)
+        let U = As._dotBLAS(scratch)
 
         var innerV = b[12] * A6
         innerV.add(A4, multiplied: b[10])
         innerV.add(A2, multiplied: b[8])
 
-        var V = A6.dot(innerV)
+        var V = A6._dotBLAS(innerV)
         V.add(A6, multiplied: b[6])
         V.add(A4, multiplied: b[4])
         V.add(A2, multiplied: b[2])
@@ -422,7 +422,7 @@ public extension MatrixOperations {
         var R = try MatrixOperations.solve(A: Q, B: P)
 
         for _ in 0..<s {
-            R = R.dot(R)
+            R = R._dotBLAS(R)
         }
 
         return R
@@ -439,7 +439,7 @@ public extension MatrixOperations {
                 R[i, j] *= ew
             }
         }
-        return R.dot(U.transpose)
+        return R._dotBLAS(U.transpose)
     }
     
     /// Computes the matrix exponential `exp(A)`.
@@ -499,27 +499,27 @@ public extension MatrixOperations {
 
         var scratch = I
 
-        let A2 = As.dot(As)
-        let A4 = A2.dot(A2)
-        let A6 = A2.dot(A4)
+        let A2 = As._dotBLAS(As)
+        let A4 = A2._dotBLAS(A2)
+        let A6 = A2._dotBLAS(A4)
 
         var innerU = b[13] * A6
         innerU.add(A4, multiplied: b[11])
         innerU.add(A2, multiplied: b[9])
 
-        A6.dot(innerU, into: &scratch)
+        A6._dotBLAS(innerU, into: &scratch)
         scratch.add(A6, multiplied: b[7])
         scratch.add(A4, multiplied: b[5])
         scratch.add(A2, multiplied: b[3])
         scratch.add(I, multiplied: b[1])
 
-        let U = As.dot(scratch)
+        let U = As._dotBLAS(scratch)
 
         var innerV = b[12] * A6
         innerV.add(A4, multiplied: b[10])
         innerV.add(A2, multiplied: b[8])
 
-        var V = A6.dot(innerV)
+        var V = A6._dotBLAS(innerV)
         V.add(A6, multiplied: b[6])
         V.add(A4, multiplied: b[4])
         V.add(A2, multiplied: b[2])
@@ -531,7 +531,7 @@ public extension MatrixOperations {
         var R = try MatrixOperations.solve(A: Q, B: P)
 
         for _ in 0..<s {
-            R = R.dot(R)
+            R = R._dotBLAS(R)
         }
 
         return R
@@ -548,7 +548,7 @@ public extension MatrixOperations {
                 R[i, j] *= ew
             }
         }
-        return R.dot(U.transpose)
+        return R._dotBLAS(U.transpose)
     }
     
     /// Computes the matrix exponential `exp(A)` in single precision.
@@ -612,27 +612,27 @@ public extension MatrixOperations {
 
         var scratch = I
 
-        let A2 = As.dot(As)
-        let A4 = A2.dot(A2)
-        let A6 = A2.dot(A4)   // Important: A^6, not A^8
+        let A2 = As._dotBLAS(As)
+        let A4 = A2._dotBLAS(A2)
+        let A6 = A2._dotBLAS(A4)
 
         var innerU = b[13] * A6
         innerU.add(A4, multiplied: b[11])
         innerU.add(A2, multiplied: b[9])
 
-        A6.dot(innerU, into: &scratch)
+        A6._dotBLAS(innerU, into: &scratch)
         scratch.add(A6, multiplied: b[7])
         scratch.add(A4, multiplied: b[5])
         scratch.add(A2, multiplied: b[3])
         scratch.add(I, multiplied: b[1])
 
-        let U = As.dot(scratch)
+        let U = As._dotBLAS(scratch)
 
         var innerV = b[12] * A6
         innerV.add(A4, multiplied: b[10])
         innerV.add(A2, multiplied: b[8])
 
-        var V = A6.dot(innerV)
+        var V = A6._dotBLAS(innerV)
         V.add(A6, multiplied: b[6])
         V.add(A4, multiplied: b[4])
         V.add(A2, multiplied: b[2])
@@ -644,7 +644,7 @@ public extension MatrixOperations {
         var R = try MatrixOperations.solve(A: Q, B: P)
 
         for _ in 0..<s {
-            R = R.dot(R)
+            R = R._dotBLAS(R)
         }
 
         return R
@@ -661,7 +661,7 @@ public extension MatrixOperations {
                 R[i, j] *= ew
             }
         }
-        return R.dot(U.conjugateTranspose)
+        return R._dotBLAS(U.conjugateTranspose)
     }
     
     @inlinable
@@ -677,7 +677,7 @@ public extension MatrixOperations {
                 R[i, j] *= phase
             }
         }
-        return R.dot(U.conjugateTranspose)
+        return R._dotBLAS(U.conjugateTranspose)
     }
     
     @inlinable
@@ -693,7 +693,7 @@ public extension MatrixOperations {
                 R[i, j] *= phase
             }
         }
-        return R.dot(U.conjugateTranspose)
+        return R._dotBLAS(U.conjugateTranspose)
     }
     
     /// Computes the matrix exponential `exp(A)`.
@@ -755,27 +755,27 @@ public extension MatrixOperations {
 
         var scratch = I
 
-        let A2 = As.dot(As)
-        let A4 = A2.dot(A2)
-        let A6 = A2.dot(A4)   // Important: A^6, not A^8
+        let A2 = As._dotBLAS(As)
+        let A4 = A2._dotBLAS(A2)
+        let A6 = A2._dotBLAS(A4)
 
         var innerU = b[13] * A6
         innerU.add(A4, multiplied: b[11])
         innerU.add(A2, multiplied: b[9])
 
-        A6.dot(innerU, into: &scratch)
+        A6._dotBLAS(innerU, into: &scratch)
         scratch.add(A6, multiplied: b[7])
         scratch.add(A4, multiplied: b[5])
         scratch.add(A2, multiplied: b[3])
         scratch.add(I, multiplied: b[1])
 
-        let U = As.dot(scratch)
+        let U = As._dotBLAS(scratch)
 
         var innerV = b[12] * A6
         innerV.add(A4, multiplied: b[10])
         innerV.add(A2, multiplied: b[8])
 
-        var V = A6.dot(innerV)
+        var V = A6._dotBLAS(innerV)
         V.add(A6, multiplied: b[6])
         V.add(A4, multiplied: b[4])
         V.add(A2, multiplied: b[2])
@@ -787,7 +787,7 @@ public extension MatrixOperations {
         var R = try MatrixOperations.solve(A: Q, B: P)
 
         for _ in 0..<s {
-            R = R.dot(R)
+            R = R._dotBLAS(R)
         }
 
         return R
@@ -804,7 +804,7 @@ public extension MatrixOperations {
                 R[i, j] *= ew
             }
         }
-        return R.dot(U.conjugateTranspose)
+        return R._dotBLAS(U.conjugateTranspose)
     }
     
     @inlinable
@@ -820,7 +820,7 @@ public extension MatrixOperations {
                 R[i, j] *= phase
             }
         }
-        return R.dot(U.conjugateTranspose)
+        return R._dotBLAS(U.conjugateTranspose)
     }
     
     @inlinable
@@ -836,7 +836,7 @@ public extension MatrixOperations {
                 R[i, j] *= phase
             }
         }
-        return R.dot(U.conjugateTranspose)
+        return R._dotBLAS(U.conjugateTranspose)
     }
     
     @inline(always)

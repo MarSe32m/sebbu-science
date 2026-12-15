@@ -145,8 +145,16 @@ public extension Matrix<Double> {
     }
 
     @inlinable
+    func _dotBLAS(_ other: Self, multiplied: T = 1.0) -> Self {
+        //FIXME: Is this safe? Anything conforming to AlgebraicField ought to be quite trivial... So we can leave the memory uninitialized
+        var result: Self = Self.init(rows: rows, columns: other.columns) { _ in }
+        _dotBLAS(other, multiplied: multiplied, into: &result)
+        return result
+    }
+    
+    @inlinable
     @_transparent
-    func _dotBLAS(_ other: Self, multiplied: T, into: inout Self) {
+    func _dotBLAS(_ other: Self, multiplied: T = 1.0, into: inout Self) {
         let layout: BLAS.Layout = .rowMajor
         let transA: BLAS.Transpose = .noTranspose
         let transB: BLAS.Transpose = .noTranspose
@@ -215,10 +223,18 @@ public extension Matrix<Float> {
         precondition(into.columns == other.columns)
         _dot(other, multiplied: multiplied, into: &into)
     }
-
+    
+    @inlinable
+    func _dotBLAS(_ other: Self, multiplied: T = 1.0) -> Self {
+        //FIXME: Is this safe? Anything conforming to AlgebraicField ought to be quite trivial... So we can leave the memory uninitialized
+        var result: Self = Self.init(rows: rows, columns: other.columns) { _ in }
+        _dotBLAS(other, multiplied: multiplied, into: &result)
+        return result
+    }
+    
     @inlinable
     @_transparent
-    func _dotBLAS(_ other: Self, multiplied: T, into: inout Self) {
+    func _dotBLAS(_ other: Self, multiplied: T = 1.0, into: inout Self) {
         let layout: BLAS.Layout = .rowMajor
         let transA: BLAS.Transpose = .noTranspose
         let transB: BLAS.Transpose = .noTranspose
@@ -287,10 +303,18 @@ public extension Matrix<Complex<Double>> {
         precondition(into.columns == other.columns)
         _dot(other, multiplied: multiplied, into: &into)
     }
+    
+    @inlinable
+    func _dotBLAS(_ other: Self, multiplied: T = .one) -> Self {
+        //FIXME: Is this safe? Anything conforming to AlgebraicField ought to be quite trivial... So we can leave the memory uninitialized
+        var result: Self = Self.init(rows: rows, columns: other.columns) { _ in }
+        _dotBLAS(other, multiplied: multiplied, into: &result)
+        return result
+    }
 
     @inlinable
     @_transparent
-    func _dotBLAS(_ other: Self, multiplied: T, into: inout Self) {
+    func _dotBLAS(_ other: Self, multiplied: T = .one, into: inout Self) {
         let layout: BLAS.Layout = .rowMajor
         let transA: BLAS.Transpose = .noTranspose
         let transB: BLAS.Transpose = .noTranspose
@@ -359,10 +383,18 @@ public extension Matrix<Complex<Float>> {
         precondition(into.columns == other.columns)
         _dot(other, multiplied: multiplied, into: &into)
     }
+    
+    @inlinable
+    func _dotBLAS(_ other: Self, multiplied: T = .one) -> Self {
+        //FIXME: Is this safe? Anything conforming to AlgebraicField ought to be quite trivial... So we can leave the memory uninitialized
+        var result: Self = Self.init(rows: rows, columns: other.columns) { _ in }
+        _dotBLAS(other, multiplied: multiplied, into: &result)
+        return result
+    }
 
     @inlinable
     @_transparent
-    func _dotBLAS(_ other: Self, multiplied: T, into: inout Self) {
+    func _dotBLAS(_ other: Self, multiplied: T = .one, into: inout Self) {
         let layout: BLAS.Layout = .rowMajor
         let transA: BLAS.Transpose = .noTranspose
         let transB: BLAS.Transpose = .noTranspose
